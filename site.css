@@ -227,6 +227,7 @@ html.site body::before { content: ''; position: absolute; z-index: -1; inset: 90
   
   .cap { margin: 0 auto; gap: 10px; } .flow-step { font-size: 13px; } .cap-line { flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 8px 10px; min-height: 84px; text-align: center; } .cap-text { flex-basis: 100%; }
   .sheets, .cols3 { grid-template-columns: minmax(0, 1fr); }
+  #safety .cols3 { gap: 12px; } #safety .cols3 > div { padding: 18px 20px 6px; border-radius: 12px; background: color-mix(in srgb, var(--panel) 55%, var(--bg)); box-shadow: inset 0 0 0 1px var(--line); } #safety .cols3 h3 { margin-bottom: 12px; }
   
   .sheets { gap: 12px; } .sheet { padding: 14px 16px 16px; } .sheet > header { margin-bottom: 8px; }
   .hh { font-size: 12px; -webkit-mask-image: none; mask-image: none; } .hh p:is(:nth-child(3), :nth-child(4), :nth-child(6), :nth-child(7), :nth-child(11), :nth-child(12), :nth-child(14), :nth-child(15)) { display: none; }
