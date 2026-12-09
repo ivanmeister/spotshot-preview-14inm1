@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" class="site">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpotShot patch notes</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  html.site { --lamp-y: 300px; }
+  .site .top { padding-top: clamp(44px, 5.6vw, 84px); }
+  .rel { scroll-margin-top: 8px; } .rel + .rel { margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(56px, 7vw, 96px); border-top: 1px solid var(--line); scroll-margin-top: calc(8px - clamp(56px, 7vw, 96px)); }
+  .rel header { display: flex; align-items: center; gap: 14px; }
+  .rel header time { margin-left: auto; font-size: 15px; color: var(--ink3); }
+  .grp { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px 28px; margin-top: 30px; }
+  .site .grp h3 { padding-top: 10px; font: 600 15px/1.4 'Segoe UI Variable Text', 'Segoe UI', sans-serif; color: var(--ink3); }
+  .prose > p { padding-top: 6px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45; color: var(--ink); }
+  .prose ul { margin: 0; padding: 0; list-style: none; }
+  .prose > ul > li { padding: 10px 0; line-height: 1.5; color: var(--ink2); } .prose > ul > li + li { border-top: 1px solid var(--line); }
+  .prose li ul { margin: 8px 0 2px; padding-left: 20px; list-style: disc; } .prose li li { padding: 3px 0; color: var(--ink3); }
+  @media (max-width: 720px) { .grp { grid-template-columns: minmax(0, 1fr); } .site .grp h3 { padding-top: 0; } }
+</style>
+</head>
+<body id="top">
+<div data-part="header" data-cur="notes"></div>
+<main>
+  <section class="wrap cl">
+    <div class="side"><h1>Patch notes</h1><nav class="rail" id="rail" aria-label="Versions"></nav></div>
+    <div id="list"></div>
+  </section>
+  <div data-part="free"></div>
+</main>
+<div data-part="footer"></div>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+<script src="site.js"></script>
+<script src="data.js"></script>
+<script>
+  const D = window.DATA.notes, $ = (id) => document.getElementById(id);
+  $('rail').innerHTML = D.map((r) => '<a href="#v' + r.v + '"><span>' + r.v + '</span><time>' + r.date + '</time></a>').join('');
+  $('list').innerHTML = D.map((r, i) => '<article class="rel" id="v' + r.v + '"><header><h2>' + r.v + '</h2>' + (i ? '' : '<span class="pill">Latest</span>') + '<time>' + r.date + '</time></header>' +
+    r.groups.map((g) => '<div class="grp"><h3>' + g.title + '</h3><div class="prose">' + g.body + '</div></div>').join('') + '</article>').join('');
+  const links = [...$('rail').children], rels = [...document.querySelectorAll('.rel')];
+  const spy = () => { let k = 0; rels.forEach((r, i) => { if (r.querySelector('header').getBoundingClientRect().top < 160) k = i; }); links.forEach((a, i) => (i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); };
+  addEventListener('scroll', spy, { passive: true }); addEventListener('hashchange', () => setTimeout(spy, 60)); spy();
+  Site.start();
+</script>
+</body>
+</html>

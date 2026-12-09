@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" class="site">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More SpotShot features</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  
+  html.site { --lamp-y: 300px; }
+  .fsec { scroll-margin-top: 8px; } .fsec + .fsec { margin-top: clamp(64px, 8vw, 112px); }
+  .site .fsec > h2 { font-size: clamp(26px, 2.7vw, 38px); line-height: 1.15; }
+  .fsec > .lead { margin-top: 12px; max-width: 620px; }
+  
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+  
+  .box { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 0; overflow: hidden; } .box h3 { margin-bottom: 8px; }
+  .box .bsay { padding: 22px 22px 0; }
+  
+  
+  html.site { --card2: #262627; } html.site[data-theme="light"] { --card2: #fff; }
+  .site .panel.box { background: rgb(38 38 39 / .64); box-shadow: inset 0 0 0 1px rgb(var(--tint) / .07); } html.site[data-theme="light"] .panel.box { background: rgb(255 255 255 / .82); } html.site { --fv: rgb(0 0 0 / .2); } html.site[data-theme="light"] { --fv: rgb(0 0 0 / .035); }
+  .box .work { margin: 20px 22px 22px; }
+  .work { margin-top: auto; padding: 4px 14px; border-radius: 8px; background: rgb(var(--tint) / .05); box-shadow: inset 0 0 0 1px rgb(var(--tint) / .07); }
+  .work p { display: flex; justify-content: space-between; align-items: center; gap: 10px; height: 48px; padding: 0; font-size: 15px; color: var(--ink2); }
+  .work p + p { border-top: 1px solid var(--line); }
+  .work p b { color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .work p.eq, .work p.eq b { color: var(--ink); font-weight: 600; } .work p.eq b { color: var(--beta); }
+  .work span { display: flex; align-items: center; gap: 10px; }
+  
+  .sea { display: grid; place-items: center; width: 26px; height: 26px; flex: none; color: var(--c); }
+  .sea svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .sea .f { fill: currentColor; stroke: none; } .sea .k { stroke: var(--lift); } .sea .f.k { fill: var(--lift); }
+  .tok { display: grid; place-items: center; width: 20px; height: 20px; flex: none; margin: 3px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--c) 78%, #fff), var(--c) 62%); box-shadow: 0 0 0 2.5px #c3c8cf, 0 0 0 3.5px #8d939b; }
+  .tok.gold { box-shadow: 0 0 0 2.5px #dcae45, 0 0 0 3.5px #a67c22; }
+  .work .tok b { font: 800 11px/1 'Segoe UI Variable Text', 'Segoe UI', sans-serif; color: rgb(0 0 0 / .55); }
+
+  
+  .bar { margin: 24px 0 14px; }
+  .seg { display: inline-flex; padding: 3px; border-radius: 8px; background: rgb(var(--tint) / .06); box-shadow: inset 0 0 0 1px rgb(var(--tint) / .07); }
+  .seg button { border: 0; background: none; color: var(--ink2); font: 14px/1 'Segoe UI Variable Text', 'Segoe UI', sans-serif; height: 38px; padding: 0 14px; border-radius: 6px; cursor: pointer; white-space: nowrap; transition: color .15s, background-color .15s; }
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  
+  .tpic { max-width: 700px; overflow: hidden; --pk-bg: #1c1c1c; --pk-felt: #272a2d; --pk-felt-edge: rgb(255 255 255 / .08); --pk-felt-line: rgb(255 255 255 / .05); --pk-plate: #2d2d2d; --pk-plate-line: rgb(255 255 255 / .08); --pk-name: rgb(255 255 255 / .6); --pk-stack: #fff; --pk-backs: #4a4a4a; --pk-control: #373737; --pk-muted: rgb(242 242 242 / .56); --pk-folded: .5; }
+  [data-theme="light"] .tpic { --pk-bg: #e6eaee; --pk-felt: #cdd6df; --pk-felt-edge: rgb(0 0 0 / .16); --pk-felt-line: rgb(255 255 255 / .55); --pk-plate: #fff; --pk-plate-line: rgb(0 0 0 / .16); --pk-name: rgb(0 0 0 / .66); --pk-stack: #111; --pk-backs: #a9a9a9; --pk-control: #fff; --pk-muted: rgb(0 0 0 / .64); --pk-folded: .62; }
+  .tpic .wbar { display: flex; align-items: center; height: 38px; padding: 0 14px; font-size: 12.5px; color: var(--ink2); border-bottom: 1px solid var(--line); }
+
+  .tpic svg { display: block; width: 100%; height: auto; font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; }
+  .pk-bg { fill: var(--pk-bg); } .pk-felt { fill: var(--pk-felt); stroke: var(--pk-felt-edge); stroke-width: 1.5; } .pk-felt-line { fill: none; stroke: var(--pk-felt-line); stroke-width: 1.5; }
+  .pk-text, .pk-stack { fill: var(--pk-stack); } .pk-muted { fill: var(--pk-muted); } .pk-chip { fill: var(--accent); } .pk-dealer { fill: var(--pk-stack); } .pk-dealer-d { fill: var(--pk-bg); }
+  .pk-plate { fill: var(--pk-plate); stroke: var(--pk-plate-line); stroke-width: 1.2; } .pk-plate.hero { stroke: var(--accent); stroke-width: 2; }
+  .pk-backs rect { fill: var(--pk-backs); stroke: rgb(255 255 255 / .22); stroke-width: 1.5; } .pk-name { font-size: 13.5px; font-weight: 500; fill: var(--pk-name); }
+  .pk-bounty rect { fill: var(--accent); stroke: var(--pk-bg); stroke-width: 2; } .pk-bounty text { fill: var(--on-accent); }
+  .pk-seat.is-folded :is(.pk-name, .pk-stack) { opacity: var(--pk-folded); } .pk-card-face { stroke: rgb(0 0 0 / .18); }
+  .pk-btn rect { fill: var(--pk-control); stroke: var(--pk-plate-line); } .pk-btn text { fill: var(--pk-stack); } .pk-btn.accent rect { fill: var(--accent); stroke: none; } .pk-btn.accent text { fill: var(--on-accent); }
+  .st-cover { transform-box: fill-box; transform-origin: center; opacity: 0; }
+  .tpic.mine .st-cover.hero, .tpic.all .st-cover { opacity: 1; transform: none; }
+  .cv-bg { fill: var(--pk-plate); } .cv-mk { fill: none; stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; } .cv-tx { fill: var(--pk-stack); font-weight: 700; letter-spacing: .02em; } .cv-gg { fill: var(--accent); }
+
+  
+  .gf { max-width: 560px; padding: 16px; background: #2b2b2b; }
+  .gf table { width: 100%; border-collapse: separate; border-spacing: 5px; table-layout: fixed; text-align: center; font-variant-numeric: tabular-nums; }
+  .gf th { padding: 4px 0; font: 600 14px/1.25 'Segoe UI Variable Text', 'Segoe UI', sans-serif; color: #fff; } .gf th small { display: block; font-size: 11.5px; font-weight: 400; color: #cecece; }
+  .gf th .inbb { display: inline-block; padding: 3px 9px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-size: 11.5px; font-weight: 700; white-space: nowrap; } .gf tr:first-child th { height: 40px; box-sizing: border-box; }
+  .gf td { height: 60px; border-radius: 8px; background: #383838; color: #fff; font-size: 16px; line-height: 1.2; }
+  .gf td small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 400; color: #cecece; }
+  .gf td.x { background: none; border: 1px dashed #4e4e4e; }
+  
+  .gf td.pos small, .gf td.neg small { color: inherit; opacity: .8; font-weight: 400; }
+  .gf td.pos { background: color-mix(in srgb, #4cc2ff 14%, #383838); color: #4cc2ff; font-weight: 600; }
+  .gf td.neg { background: color-mix(in srgb, #e0443e 14%, #383838); color: #ff8780; font-weight: 600; }
+
+  
+  .four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+  
+  .fcard { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 0; overflow: hidden; }
+  .fcard .say { min-height: 0; padding: 22px 24px 20px; background: rgb(var(--tint) / .045); } .fcard h3 { margin-bottom: 8px; font-size: 21px; }
+  .fv { flex: 1; display: grid; place-items: center; min-height: 200px; padding: 18px 22px; border-top: 1px solid rgb(var(--tint) / .1); background: var(--fv); overflow: hidden; }
+  
+  .note { width: min(100%, 420px); border-radius: 8px; background: var(--lift); box-shadow: inset 0 0 0 1px rgb(var(--tint) / .06); padding: 8px 16px 16px; }
+  .note .nb { display: flex; align-items: center; gap: 2px; margin: 0 -8px 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--ink2); font-size: 12.5px; }
+  .note .nb .ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 4px; font-size: 14px; } .note .nb .ic.on { color: var(--ink); background: rgb(var(--tint) / .1); }
+  .note .nb u { width: 1px; height: 18px; margin: 0 5px; background: var(--line); } .note .nb span { display: flex; align-items: center; gap: 5px; padding-right: 8px; white-space: nowrap; } .note .nb span .ic { width: 22px; }
+  .note .nb .full { margin-left: auto; padding: 0; } 
+  .note strong { display: block; font: 600 16px/1.3 'Segoe UI Variable Display', 'Segoe UI', sans-serif; color: var(--ink); }
+  .note p { margin-top: 4px; font-size: 14px; line-height: 1.45; } .note ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: var(--ink2); }
+  .note .rc { display: flex; gap: 12px; margin-top: 12px; --mg: 1px; --mr: 1px; } .note .rc > div { width: 96px; padding: 5px; border-radius: 6px; background: rgb(var(--tint) / .06); } .note .rc > div:first-child { box-shadow: 0 0 0 2px var(--accent); } .note .rc small { display: block; margin-top: 4px; font-size: 10.5px; color: var(--ink3); }
+  
+  .stream { width: min(100%, 400px); border-radius: 8px; overflow: hidden; background: #000; box-shadow: inset 0 0 0 1px rgb(var(--tint) / .08); container-type: inline-size; }
+  .stream header { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 12px; color: rgb(255 255 255 / .8); } .stream header i { width: 8px; height: 8px; border-radius: 50%; background: #e5484d; }
+  .stream .tb { font-size: calc((100cqw - 32px) / 100); margin: 0 16px; }
+  .stream footer { display: flex; align-items: center; gap: 10px; padding: 8px 12px 10px; color: #fff; font-size: 11px; } .stream footer u { flex: 1; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #fff 62%, rgb(255 255 255 / .25) 62%); }
+  .srcs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; } .srcs span { padding: 5px 10px; border-radius: 4px; background: rgb(var(--tint) / .07); font-size: 13px; color: var(--ink); }
+  .zip { display: inline-flex; align-items: center; gap: 14px; padding: 16px 22px; border-radius: 8px; background: var(--lift); box-shadow: inset 0 0 0 1px rgb(var(--tint) / .06); font-size: 16px; color: var(--ink); }
+  .zip .ic { font-size: 26px; color: var(--accent); } .zip small { display: block; font-size: 13px; color: var(--ink3); }
+  
+  .sets { width: min(100%, 400px); display: grid; gap: 5px; }
+  .sets p { display: flex; align-items: center; gap: 12px; padding: 9px 10px 9px 14px; border-radius: 6px; background: var(--lift); box-shadow: inset 0 0 0 1px rgb(var(--tint) / .06); color: var(--ink); font-size: 14.5px; }
+  .sets p > .ic { font-size: 16px; color: var(--ink2); }
+  .sets span { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 170px; height: 30px; margin-left: auto; padding: 0 10px 0 12px; border-radius: 4px; background: rgb(var(--tint) / .07); box-shadow: inset 0 -1px 0 rgb(var(--tint) / .12); font-size: 13.5px; }
+  .sets span .ic { font-size: 10px; color: var(--ink3); } .sets .sw { width: 30px; padding: 0; background: var(--accent); box-shadow: inset 0 0 0 1px rgb(var(--tint) / .2); }
+
+  @media (max-width: 1240px) { .three { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .fv { min-height: 0; padding: 22px 18px; } .four { grid-template-columns: minmax(0, 1fr); } .note .nb span { font-size: 0; padding-right: 0; gap: 0; } .note .nb span .ic { width: 28px; } .seg { display: flex; } .seg button { flex: 1 1 auto; padding: 0 4px; font-size: 12.5px; }
+    .gf { padding: 10px; } .gf table { border-spacing: 3px; } .gf td { height: 44px; font-size: 12px; } .gf td small { font-size: 9px; margin-top: 1px; } .gf th { font-size: 11.5px; } .gf th small { font-size: 9.5px; } .gf th .inbb { padding: 2px 5px; font-size: 9px; white-space: nowrap; } .gf tr:first-child th { height: 34px; box-sizing: border-box; } }
+</style>
+</head>
+<body id="top">
+<div data-part="header" data-cur="features"></div>
+<main>
+  <section class="wrap cl">
+    <div class="side"><h1>More features</h1><nav class="rail" id="rail" aria-label="More features"><a href="#bounties">Bounty formats</a><a href="#anonymous">Anonymous mode</a><a href="#gfactors">G-factors</a><a href="#library">In your library</a></nav></div>
+    <div>
+      <section class="fsec" id="bounties">
+        <h2>Bounty formats worked out for you</h2>
+        <div class="three">
+          <div class="panel box"><div class="bsay"><h3>Mystery bounties</h3><p>The chests still to be won become one average bounty.</p></div>
+            <div class="work"><p>Left in the chests<b>$31,200</b></p><p>Players left<b>48</b></p><p class="eq">Average bounty<b>$650</b></p></div></div>
+          <div class="panel box"><div class="bsay"><h3>Ocean KO on GGPoker</h3><p>Each sea creature becomes an estimated knockout in dollars.</p></div>
+            <div class="work"><p><span><i class="sea" style="--c:#e2483d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6.5c-5-.8-9.5 2.2-9.5 6.5 0 2.8 2 4.6 4.6 4.8" stroke-width="3.6"/><path class="f" d="M12.1 16.4L8.8 20.6q3.3 1.4 6.6 0z"/><path d="M17 6.5q2-2.6 4.6-3M17 6.5q2.4-.6 4.6.6" stroke-width="1.4"/><path class="k" d="M10.6 8.2l1.1 2.5M8.1 11.3l2.6.7M8.4 14.9l2.4-.9" stroke-width="1.2"/></svg></i>Shrimp</span><b>about $125</b></p><p><span><i class="sea" style="--c:#ee7a2b"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse class="f" cx="12" cy="14.2" rx="6.6" ry="4.3"/><path d="M4.1 9.6a2.7 2.7 0 1 1 3.6-3.7M19.9 9.6a2.7 2.7 0 1 0-3.6-3.7" stroke-width="2.3"/><path d="M8.4 11.2L6.4 9.2M15.6 11.2l2-2M5.8 14.2H3.2M6.4 16.7l-2.3 1.8M18.2 14.2h2.6M17.6 16.7l2.3 1.8M10.2 10.4V8.6M13.8 10.4V8.6" stroke-width="1.8"/></svg></i>Crab</span><b>about $200</b></p><p><span><i class="sea" style="--c:#3f9be6"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M2.2 13.8c1.4-.6 2.6-1.2 3.4-2.4 2.4-4.8 8.8-7 12.8-2.2 1.2 1.6 1.8 3.6 1.8 5.6l-2 .2c-.4-1.6-1.2-2.8-2.4-3.4-2.2-1.2-5.2-.6-7.2 1-.8.6-1.6 1.2-2.6 1.6z"/><path class="f" d="M10.6 6.8c1-1.2 2.2-3.2 2.6-4.4.6 1.6 1.4 3.2 2 4.4z"/><path class="f" d="M19.2 14c-.8 2.4-2.2 3.8-4 4.8 2 .4 3.4-.2 4-1.4.6 1.2 2 2 3.2 1.6-1.2-1.2-2.4-2.6-3.2-5z"/><circle class="f k" cx="7" cy="11.4" r=".75" stroke-width="0"/></svg></i>Dolphin</span><b>about $1,500</b></p></div></div>
+          <div class="panel box"><div class="bsay"><h3>Space KO on Winamax</h3><p>Each token becomes the average knockout for its level.</p></div>
+            <div class="work"><p><span><i class="tok" style="--c:#2f86e0"><b>W</b></i>Level 1</span><b>€25</b></p><p><span><i class="tok" style="--c:#e0742a"><b>W</b></i>Level 2</span><b>about €40</b></p><p><span><i class="tok gold" style="--c:#d63a36"><b>W</b></i>Level 9</span><b>about €310</b></p></div></div>
+        </div>
+      </section>
+
+      <section class="fsec" id="anonymous">
+        <h2>Share the spot, not your nickname</h2>
+        <div class="bar"><div class="seg" role="group" aria-label="Names" id="seg"><button aria-pressed="false" data-m="">Names shown</button><button aria-pressed="true" data-m="mine">Hero name hidden</button><button aria-pressed="false" data-m="all">All names hidden</button></div></div>
+        <div class="panel tpic mine" id="tpic"></div>
+      </section>
+
+      <section class="fsec" id="gfactors">
+        <h2>G-factors in your presentation</h2>
+        <p class="lead">G-factors are another way to look at risk premiums: a penalty or a premium in big blinds.</p>
+        <div class="bar"><div class="seg" role="group" aria-label="Table" id="gseg"><button aria-pressed="false" data-m="">Bubble factors</button><button aria-pressed="true" data-m="g">G-factors</button></div></div>
+        <div class="panel gf" id="gf"></div>
+      </section>
+
+      <section class="fsec" id="library">
+        <h2>In your library</h2>
+        <div class="four">
+          <div class="panel fcard"><div class="say"><h3>Note editor</h3><p>Every spot comes with its own notes. Ranges from its presentation are inserted automatically, and notepad view gives you the full screen to write.</p></div>
+            <div class="fv"><div class="note"><div class="nb"><i class="ic on">&#xE8DD;</i><i class="ic">&#xE8DB;</i><i class="ic">&#xE8FD;</i><i class="ic">&#xE823;</i><u></u><span><i class="ic">&#xE91B;</i>Picture</span><span><i class="ic">&#xE80A;</i>Range</span><i class="ic full" title="Full screen">&#xE8A7;</i></div><strong>Bubble, 16bb</strong><p>Defend wider here: the open is small and CO covers me.</p><ul><li>3bet all-in with the top of the range</li><li>Call the suited broadways</li></ul><div class="rc"><div><div id="r1"></div><small>CO RFI</small></div><div><div id="r2"></div><small>BB vs CO RFI</small></div></div></div></div></div>
+          <div class="panel fcard"><div class="say"><h3>Spots from streams</h3><p>A screenshot of a final table you watched becomes a spot in your library through <a class="tl-link" data-href="gg">import</a>.</p><div class="srcs"><span>GGMillion$</span><span>KaliPoker replays</span><span>Triton website</span></div></div>
+            <div class="fv"><div class="stream"><header><i></i>Final table stream</header><div id="stb"></div><footer><i class="ic">&#xE768;</i><u></u>1:42:07</footer></div></div></div>
+          <div class="panel fcard"><div class="say"><h3>Send spots to a player</h3><p>Pack one spot, a search or the whole library into a single .zip that opens in any SpotShot library.</p></div>
+            <div class="fv"><div class="zip"><i class="ic">&#xF012;</i><span>PKO bubble spots.zip<small>14 spots</small></span></div></div></div>
+          <div class="panel fcard"><div class="say"><h3>Customisation</h3><p>Adjust the interface to your taste, and give every folder and tag its own colour.</p></div>
+            <div class="fv"><div class="sets"><p><i class="ic">&#xE774;</i>Language<span>English<i class="ic">&#xE70D;</i></span></p><p><i class="ic">&#xE8E9;</i>Text size<span>125%<i class="ic">&#xE70D;</i></span></p><p><i class="ic">&#xE790;</i>Theme<span>Dark<i class="ic">&#xE70D;</i></span></p><p><i class="ic">&#xE771;</i>Background color<span class="sw"></span></p></div></div></div>
+        </div>
+      </section>
+    </div>
+  </section>
+  <div data-part="free"></div>
+</main>
+<div data-part="footer"></div>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+<script src="site.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const tp = $('tpic');
+  {
+    const SL = [[360, 505], [112, 410], [112, 190], [360, 104], [608, 190], [608, 410]], C = [360, 300];
+    const nick = [K.NICK, 'Marek_84', 'riverside', 'Lena.K', 'gutshot_gus', 'NordicNit'], stack = ['29.6', '48.1', '20.1', '15.7', '23.5', '49.1'];
+    const bounty = ['$62.50', '$50', '$112.50', '$50', '$75', '$150'], folded = [0, 1, 1, 0, 1, 1], bet = { 0: '1 BB', 3: '2 BB', 5: '0.5 BB' }, BTN = 4;
+    const to = ([x, y], k) => [x + (C[0] - x) * k, y + (C[1] - y) * k];
+    const CH = 25, CW = 120, cT = -21, cs = CH * .093, n = CH * .115 + cs / 2, fr = CH * .115 + CH * .3 - cs / 2;
+    const cn = (x0, y0, dx, dy) => 'M' + (x0 + dx * fr).toFixed(2) + ' ' + (y0 + dy * n).toFixed(2) + 'H' + (x0 + dx * n).toFixed(2) + 'V' + (y0 + dy * fr).toFixed(2);
+    const brk = cn(-CW / 2, cT, 1, 1) + cn(CW / 2, cT, -1, 1) + cn(-CW / 2, cT + CH, 1, -1) + cn(CW / 2, cT + CH, -1, -1), cz = CH * .47, cb = (cT + CH * .456 + cz * .716 / 2).toFixed(2);
+    const INK = { s: '#1c1c1c', h: '#d13438', d: '#1e6fd9', c: '#1f8f4c' };
+    let s = '<rect width="720" height="584" class="pk-bg"/><g transform="translate(0 -8)"><ellipse cx="360" cy="300" rx="300" ry="172" class="pk-felt"/><ellipse cx="360" cy="300" rx="214" ry="106" class="pk-felt-line"/>' +
+      '<text x="360" y="298" text-anchor="middle" font-size="22" font-weight="600" class="pk-text">Pot 4.2 BB</text><text x="360" y="320" text-anchor="middle" font-size="12.5" class="pk-muted">Level 14, 1,250 / 2,500 (300)</text>';
+    Object.keys(bet).forEach((i) => { const [x, y] = to(SL[i], +i ? .36 : .6); s += '<g transform="translate(' + x + ' ' + y + ')"><circle cx="-12" r="5" class="pk-chip"/><text x="-2" y="5" font-size="14" font-weight="600" class="pk-text">' + bet[i] + '</text></g>'; });
+    { const [sx, sy] = SL[BTN], [px, py] = to(SL[BTN], .26), len = Math.hypot(C[0] - sx, C[1] - sy); s += '<g transform="translate(' + (px + (C[1] - sy) / len * 36) + ' ' + (py - (C[0] - sx) / len * 36) + ')"><circle r="11" class="pk-dealer"/><text y="4.4" text-anchor="middle" font-size="12" font-weight="700" class="pk-dealer-d">D</text></g>'; }
+    SL.forEach(([sx, sy], i) => {
+      const hero = !i, w = bounty[i].length * 7.6 + 14, bx = Math.min(hero ? 58 : 44, 714 - sx - w);
+      s += '<g class="pk-seat' + (folded[i] ? ' is-folded' : '') + '" transform="translate(' + sx + ' ' + sy + ')">' +
+        (!hero && !folded[i] ? '<g class="pk-backs"><rect x="-32" y="-74" width="29" height="40" rx="4"/><rect x="3" y="-74" width="29" height="40" rx="4"/></g>' : '') +
+        '<rect x="-80" y="-28" width="160" height="56" rx="10" class="pk-plate' + (hero ? ' hero' : '') + '"/><text y="-6" text-anchor="middle" class="pk-name">' + nick[i] + '</text>' +
+        '<g class="st-cover' + (hero ? ' hero' : '') + '" style="--d:' + i * 70 + 'ms"><rect x="' + -CW / 2 + '" y="' + cT + '" width="' + CW + '" height="' + CH + '" rx="5" class="cv-bg"/><path d="' + brk + '" class="cv-mk" stroke-width="' + cs.toFixed(2) + '"/><text y="' + cb + '" text-anchor="middle" font-size="' + cz.toFixed(2) + '" class="cv-tx">SpotShot<tspan class="cv-gg">.gg</tspan></text></g>' +
+        '<text y="18" text-anchor="middle" font-size="16" font-weight="600" class="pk-stack">' + stack[i] + ' BB</text>' +
+        '<g class="pk-bounty" transform="translate(' + bx + ' -30)"><rect y="-11" width="' + w + '" height="22" rx="11"/><text x="7" y="4.6" font-size="12.5" font-weight="700">' + bounty[i] + '</text></g></g>';
+    });
+    [['K', 'h'], ['J', 'c']].forEach(([r, u], k) => { s += '<g transform="translate(' + (311 + k * 52) + ' 410)"><rect width="46" height="62" rx="5" fill="' + INK[u] + '"/><text x="23" y="40" text-anchor="middle" font-size="27" font-weight="700" fill="#fff">' + r + '</text></g>'; });
+    s += '</g>';
+    let end = 708; [['Raise to 6 BB', 1], ['Call 1 BB', 0], ['Fold', 0]].forEach(([l, a]) => { const w = l.length * 7.6 + 34, x = end - w; end = x - 8; s += '<g class="pk-btn' + (a ? ' accent' : '') + '" transform="translate(' + x + ' 540)"><rect width="' + w + '" height="36" rx="5"/><text x="' + w / 2 + '" y="23.5" text-anchor="middle" font-size="14" font-weight="600">' + l + '</text></g>'; });
+    tp.innerHTML = '<div class="wbar"><span>BB vs CO RFI.png</span></div><svg viewBox="0 0 720 584" role="img" aria-label="A saved table">' + s + '</svg>';
+  }
+  $('seg').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    [...$('seg').children].forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    tp.classList.remove('mine', 'all'); if (b.dataset.m) tp.classList.add(b.dataset.m);
+  });
+  const P = K.POS, ST = K.STACKS;
+  const BF = [[0, 0.79, 0.92, 0.90, 1.17, 0.82], [1.11, 0, 0.96, 1.11, 1.11, 1.11], [1.09, 1.09, 0, 1.09, 1.09, 1.09], [1.12, 0.83, 0.96, 0, 1.12, 1.12], [0.98, 0.78, 0.92, 0.90, 0, 0.82], [1.14, 0.82, 0.95, 0.94, 1.14, 0]];
+  const RP = [[0, -6.0, -2.1, -2.5, 3.9, -4.9], [2.6, 0, -0.9, 2.6, 2.6, 2.6], [2.2, 2.2, 0, 2.2, 2.2, 2.2], [2.9, -4.6, -1.1, 0, 2.9, 2.9], [-0.5, -6.0, -2.2, -2.5, 0, -5.0], [3.2, -5.0, -1.4, -1.5, 3.2, 0]];
+  const GF = [[0, 5.5, 1.4, 2.5, -7.0, 6.4], [-2.0, 0, 0.6, -2.0, -2.0, -2.0], [-1.3, -1.3, 0, -1.3, -1.3, -1.3], [-2.6, 4.1, 0.7, 0, -2.6, -2.6], [1.0, 5.5, 1.4, 2.5, 0, 6.6], [-3.6, 4.5, 0.9, 1.5, -3.6, 0]];
+  const rp = (r, c) => (RP[r][c] > 0 ? '+' : '') + RP[r][c].toFixed(1) + '%';
+  const fmt = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+  const head = (i) => '<th>' + P[i] + '<small>' + ST[i] + ' bb</small></th>';
+  const grid = (g) => '<table><tr><th>' + (g ? '<span class="inbb">in BB</span>' : '') + '</th>' + P.map((p, i) => head(i)).join('') + '</tr>' + P.map((p, r) => '<tr>' + head(r) + P.map((q, c) => r === c ? '<td class="x"></td>' : g ? '<td class="' + (GF[r][c] > 0 ? 'pos' : GF[r][c] < 0 ? 'neg' : '') + '">' + fmt(GF[r][c]) + '</td>' : '<td class="' + (GF[r][c] > 0 ? 'pos' : GF[r][c] < 0 ? 'neg' : '') + '">' + BF[r][c].toFixed(2) + '<small>' + rp(r, c) + '</small></td>').join('') + '</tr>').join('') + '</table>';
+  $('gf').innerHTML = grid(true);
+  $('gseg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; [...$('gseg').children].forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('gf').innerHTML = grid(!!b.dataset.m); });
+  $('r1').innerHTML = K.matrix(0); $('r2').innerHTML = K.matrix(1);
+  $('stb').innerHTML = K.table({ noBounty: true });
+  const secs = [...document.querySelectorAll('.fsec')], links = [...$('rail').children];
+  const spy = () => { let k = 0; secs.forEach((c, i) => { if (c.getBoundingClientRect().top < 200) k = i; }); links.forEach((a, i) => (i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); };
+  addEventListener('scroll', spy, { passive: true }); addEventListener('hashchange', () => setTimeout(spy, 60)); spy();
+  Site.start();
+</script>
+</body>
+</html>

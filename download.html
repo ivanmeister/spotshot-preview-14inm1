@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" class="site">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download SpotShot</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  html.site { --lamp-y: 300px; }
+  .site .top { padding-top: clamp(44px, 5.6vw, 84px); }
+  
+  .dtop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .site .dtop .lead { max-width: none; }
+  .dlc { padding: clamp(22px, 2.2vw, 30px); }
+  .dlc .file { margin: 6px 0 22px; font: 14px/1.4 'Cascadia Mono', Consolas, monospace; color: var(--ink3); }
+  .dlc .cbtn { display: flex; width: 100%; }
+  .dlc .links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; margin-top: 18px; font-size: 14.5px; }
+  .dlc dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 18px 20px; margin: 24px 0 0; padding-top: 22px; border-top: 1px solid var(--line); }
+  .dlc dl div:last-child { grid-column: 1 / -1; }
+  .dlc dt { margin-bottom: 4px; font-size: 13px; color: var(--ink3); } .dlc dd { margin: 0; color: var(--ink); }
+  .steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 5vw, 64px); margin-top: clamp(40px, 4.6vw, 68px); }
+  .steps3 > div { padding-top: 18px; border-top: 1px solid var(--line); }
+  .steps3 small { display: block; margin-bottom: 14px; font: 600 14px/1 'Segoe UI Variable Text', 'Segoe UI', sans-serif; color: var(--ink3); }
+  .steps3 h3 { margin-bottom: 10px; }
+  
+  .ss { margin-top: 20px; padding: 16px 18px; border-radius: 4px; background: #0b5cad; color: #fff; font-size: 13px; line-height: 1.4; }
+  .ss b { display: block; margin-bottom: 8px; font: 600 16px/1.2 'Segoe UI Variable Display', 'Segoe UI', sans-serif; }
+  .ss u { display: inline-block; margin-top: 8px; text-underline-offset: 3px; }
+  .ss div { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; } .ss span { padding: 5px 12px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8); } .ss span.run { background: #fff; color: #0b5cad; font-weight: 600; }
+  .site .steps3 + .fix { margin-top: clamp(32px, 3.6vw, 48px); } .fix { padding: 16px 20px; border-radius: 8px; background: rgb(var(--tint) / .05); color: var(--ink2); } .fix b { color: var(--ink); font-weight: 600; }
+  .steps3 .tip { margin-top: 14px; font-size: 13.5px; line-height: 1.5; color: var(--ink3); } .steps3 .tip b { font-weight: 600; color: var(--ink2); }
+  @media (max-width: 980px) { .dtop, .steps3 { grid-template-columns: minmax(0, 1fr); } .dtop { gap: 32px; } }
+  @media (max-width: 720px) { .steps3 { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body id="top">
+<div data-part="header" data-cur="download"></div>
+<main>
+  <section class="top wrap dtop">
+    <div><h1>Download SpotShot</h1>
+    <p class="lead">SpotShot is in free public beta. If you find a bug, send us the archived spot or the log from Settings on <a class="tl-link" data-href="discord" target="_blank" rel="noopener">Discord</a>.</p></div>
+    <div class="panel dlc">
+      <h3>SpotShot <span id="ver"></span></h3><p class="file">SpotShot-installer.exe</p>
+        <a class="cbtn" data-cta href="https://github.com/spotshotgg/spotshot/releases/latest/download/SpotShot-installer.exe">Download the installer</a>
+        <div class="links"><a class="tl-link" id="whats"></a><a class="tl-link" href="https://github.com/spotshotgg/spotshot/releases/latest/download/SpotShot-installer.zip">Download the portable .zip instead</a></div>
+      <dl id="facts"></dl>
+    </div>
+  </section>
+  <section class="sec wrap">
+    <h2>From download to your first capture</h2>
+    <div class="steps3">
+      <div><small>Step 1</small><h3>Run the installer</h3><p>The installer is lightweight and deletes itself after installation.</p></div>
+      <div><small>Step 2</small><h3>If Windows SmartScreen appears</h3><p>Click More info, then Run anyway.</p>
+        <div class="ss" aria-hidden="true"><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognised app from starting.<br><u>More info</u><div><span class="run">Run anyway</span><span>Don't run</span></div></div></div>
+      <div><small>Step 3</small><h3>Follow the guide</h3><p>The guide starts automatically on first launch, so pay attention.</p>
+        <p class="tip"><b>If the lobby does not open</b>, restart SpotShot and accept the administrator prompt.</p></div>
+    </div>
+  </section>
+  <div data-part="free"></div>
+</main>
+<div data-part="footer"></div>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+<script src="site.js"></script>
+<script src="data.js"></script>
+<script>
+  const F = window.DATA.facts, $ = (id) => document.getElementById(id);
+  const V = window.DATA.version; $('ver').textContent = V;
+  $('facts').innerHTML = Object.entries(F).map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>').join('');
+  $('whats').textContent = (Site.lang === 'ru' ? 'Что нового в ' : 'What is new in ') + V; $('whats').href = Site.L.notes + '#v' + V;
+  Site.start();
+</script>
+</body>
+</html>
