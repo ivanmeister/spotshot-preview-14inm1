@@ -315,3 +315,6 @@ html.site[data-theme="light"] body {
 @media (max-width: 760px) { .freesec .rv { display: block; position: relative; } .freesec .mark { position: absolute; top: 2px; right: 0; font-size: 56px; } .freesec h2 { padding-right: 72px; } }
 
 .site .freesec .lead { max-width: 820px; }
+
+html.site { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (max-width: 720px) { html.site[lang="ru"] .cta .free { font-size: 16.5px; } }

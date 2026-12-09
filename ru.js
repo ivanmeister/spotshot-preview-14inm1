@@ -31,7 +31,8 @@
     const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim());
     if (own) {
       const [k, kids] = keyOf(el);
-      if (W[k] !== undefined) { put(el, W[k], kids); }
+      const ru = W[k] !== undefined ? W[k] : W[k.replace(/<(\d+)\/>/g, '<$1></$1>')];
+      if (ru !== undefined) { put(el, ru, kids); }
       else if (word.test(k.replace(/<[^>]+>/g, '')) && !cyr.test(k)) MISS.add(k);
       for (const c of kids) if (!plain(c)) walk(c);
       return;

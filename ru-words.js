@@ -31,7 +31,7 @@ window.RU_WORDS = {
   'Save the spot now, study it later': 'Сохрани спот сейчас, разбери позже',
   'Play now, study every spot later': 'Играй сейчас, разбирай споты позже',
   'Download for Windows': 'Скачать для Windows',
-  'Free. Offline. No account.': 'Бесплатно. Офлайн. Без аккаунта.',
+  'Free. Offline. No account.': 'Бесплатно. Оффлайн. Без аккаунта.',
   'Automatic screenshots': 'Автоматические скриншоты',
   'while you play': 'во время игры',
   'Hand details and structure': 'Детали раздачи и структура',

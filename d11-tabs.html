@@ -103,7 +103,7 @@
     html.site.tv-e .top:has(.tabs.shut) + .sec { padding-top: 64px; }
     html.site.tv-e .tabs.shut > .stage { display: none; }
     
-    html.site.tv-e .tabs { gap: 0; overflow: hidden; border-radius: 14px; background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--panel) 94%, var(--accent)) 66%, transparent), var(--panel) 240px); box-shadow: inset 0 0 0 1px var(--line); }
+    html.site.tv-e .tabs { gap: 0; overflow: hidden; border-radius: 14px; background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--panel) 96%, var(--accent)) 84%, transparent), var(--panel) 170px); box-shadow: inset 0 0 0 1px var(--line); }
     html.site.tv-e .tabs .tab { padding: 15px 46px 15px 20px; border-radius: 0; background: none; box-shadow: none; }
     html.site.tv-e .tabs > * + .tab { border-top: 1px solid var(--line); }
     html.site.tv-e .tabs .tab[aria-selected="true"]::after { transform: translateY(-2px) rotate(45deg); border-color: var(--ink3); }
@@ -136,7 +136,7 @@
     #pane1 .sheets { display: flex; gap: 12px; margin: 0 -20px; padding: 0 20px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } #pane1 .sheets::-webkit-scrollbar { display: none; }
     #pane1 .sheet { flex: 0 0 88%; min-width: 0; box-sizing: border-box; scroll-snap-align: center; } #pane1 .hh p:is(:nth-child(6), :nth-child(11)) { display: block; } #pane1 .sheet .a-kv :is(dt, dd):is(:nth-child(7), :nth-child(8), :nth-child(9), :nth-child(10)) { display: none; }
     #pane2 .a-list { flex: 0 0 94%; scroll-snap-align: start; }
-    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; } .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--tint) / .22); transition: background-color .2s; } .dots i.on { background: var(--accent); } #pane2 .a-det { flex: 0 0 100%; scroll-snap-align: end; }
+    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; } .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--tint) / .22); transition: background-color .2s; } .dots i.on { background: var(--accent); } #pane2 .a-det { flex: 0 0 100%; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; scroll-snap-align: end; } #pane2 .a-pad { min-width: 0; max-width: 100%; box-sizing: border-box; } #pane2 .a-pad > * { min-width: 0; max-width: 100%; } #pane2 .a-facts { flex-wrap: wrap; }
     
     html.site #pane2 .a-win .a-row:nth-child(n+5):not(:nth-child(n+10)) { display: flex; }
   }
