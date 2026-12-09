@@ -124,7 +124,6 @@ window.RU_WORDS = {
 
   'Bounty formats': 'Баунти-форматы',
   'Anonymous mode': 'Анонимный режим',
-  'In your library': 'В библиотеке',
   'Bounty formats worked out for you': 'Баунти-форматы посчитаны за тебя',
   'Mystery bounties': 'Mystery bounty',
   'The chests still to be won become one average bounty.': 'Оставшиеся сундуки конвертируются в один средний баунти.',
