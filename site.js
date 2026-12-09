@@ -8,7 +8,7 @@
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { let v = null; try { v = localStorage.getItem(THEME); } catch (e) {} if (v !== 'light' && v !== 'dark') root.dataset.theme = sys(); });
   const LKEY = 'spotshot-render-lang', ql = new URLSearchParams(location.search).get('l');
   let LANG = 'en'; try { if (ql === 'ru' || ql === 'en') localStorage.setItem(LKEY, ql); LANG = localStorage.getItem(LKEY) === 'ru' ? 'ru' : 'en'; } catch (e) { LANG = ql === 'ru' ? 'ru' : 'en'; }
-  if (LANG === 'ru') document.write('<script src="ru-words.js"></script><script src="ru.js"></script>');
+  if (LANG === 'ru') document.write('<script src="ru-words.js?v=12091849"></script><script src="ru.js?v=12091849"></script>');
   const own = root.dataset.home;
   const HOME = own || new URLSearchParams(location.search).get('d') || 'd11-tabs.html';
   const at = (id) => (own ? '' : HOME) + '#' + id;
@@ -40,7 +40,7 @@
     <p class="cap-line"><button type="button" class="cap-play" aria-label="Play" title="Play"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.6v10.8a.6.6 0 0 0 .92.5l8.1-5.4a.6.6 0 0 0 0-1L6.12 2.1a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z" fill="currentColor"/></svg></button><span class="mode m-play"><i class="ic">&#xE722;</i>Screenshots only</span><span class="mode m-after"><i class="ic">&#xE7F4;</i>Poker clients closed</span><span class="cap-text" aria-live="polite">${CAP[4]}</span></p>
     <div class="shots"><div class="brk one"><i></i></div>
       <figure class="shot t"><div class="brk"><i></i></div>${K.table()}<span class="lobby-btn" aria-hidden="true"><i class="ic">&#xE8FD;</i>Lobby</span><div class="press-card" aria-hidden="true">You press<span class="keys"><span class="key">Ctrl</span>+<span class="key">4</span></span></div></figure>${lobby}
-      <div class="spot-line" aria-hidden="true"><small>All spots</small><div class="app">${A.row(s0, true)}</div></div></div></div>`;
+      <div class="spot-line" aria-hidden="true"><small>All spots</small><div class="app">${A.row(s0, true)}<div class="sl-more">${A.row(K.SPOTS[1])}${A.row(K.SPOTS[2])}</div></div></div></div></div>`;
   const capture = (cap) => {
     const steps = [...cap.querySelectorAll('.flow-step')], fill = cap.querySelector('.flow-track i'), text = cap.querySelector('.cap-text');
     const still = matchMedia('(prefers-reduced-motion: reduce)');

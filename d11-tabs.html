@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SpotShot: save tournament spots in one key, study them after your session</title>
-<link rel="stylesheet" href="kit.css">
-<link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="kit.css?v=12091849">
+<link rel="stylesheet" href="app.css?v=12091849">
+<link rel="stylesheet" href="site.css?v=12091849">
 <style>
   
   .site .top { padding-top: clamp(44px, 5.6vw, 84px); }
@@ -128,10 +128,10 @@
     .sl { flex: 0 0 86%; max-width: 86%; min-width: 0; display: flex; flex-direction: column; margin: 0; scroll-snap-align: center; }
     .sl .box { flex: none; height: 188px; box-sizing: border-box; display: grid; align-items: center; padding: 14px 14px; border-radius: 10px; background: rgb(var(--tint) / .04); }
     .sl figcaption { margin: 12px 0 0; font-size: 15px; line-height: 1.35; color: var(--ink2); text-align: center; text-wrap: balance; }
-    .swipe .shot { opacity: 1; transform: none; } .swipe .shot .brk { opacity: 1; inset: -7px; } .swipe .shot.t .brk { inset: -19.5px -7px; } .swipe :is(.press-card, .lobby-btn) { display: none; }
+    .swipe .shot { opacity: 1; transform: none; } .swipe .shot .brk { opacity: 1; inset: -7px; } .swipe .shot.t .brk { inset: -19.5px -7px; } .sl .box { position: relative; } .swipe .box > .shot { position: static; } .swipe .box > .shot > .brk, .swipe .box > .shot.t > .brk { inset: 7px; } .swipe :is(.press-card, .lobby-btn) { display: none; }
     
     .swipe .shot.l { display: flex; flex-direction: column; justify-content: center; padding: 10px 14px 4px; font-size: 12.5px; } .swipe .shot.l p { flex: none; height: 21px; }
-    .sl .box > * { min-width: 0; } .swipe .spot-line .a-stg { display: none; } .swipe .spot-line .a-nm { overflow: visible; } .swipe .spot-line { position: static; width: 100%; box-sizing: border-box; opacity: 1; transform: none; box-shadow: inset 0 0 0 1px rgb(var(--tint) / .1); }
+    .sl .box > * { min-width: 0; } .swipe .spot-line .a-stg { display: none; } .swipe .spot-line .a-nm { overflow: visible; } .swipe .spot-line .sl-more { display: block; -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); } .swipe .spot-line .a-row { height: 36px; } .swipe .spot-line .sl-more .a-row { margin-top: 2px; } .swipe .spot-line { padding: 10px 8px 6px; } .swipe .spot-line .a-row { padding: 0 8px 0 12px; font-size: 12.5px; } .swipe .spot-line .a-cds { margin-right: 8px; } .swipe .spot-line .a-eff { flex: none; width: 34px; padding-left: 6px; text-align: right; } .swipe .spot-line { position: static; width: 100%; box-sizing: border-box; opacity: 1; transform: none; box-shadow: inset 0 0 0 1px rgb(var(--tint) / .1); }
     #pane2 .a-layer { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     #pane1 .sheets { display: flex; gap: 12px; margin: 0 -20px; padding: 0 20px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } #pane1 .sheets::-webkit-scrollbar { display: none; }
     #pane1 .sheet { flex: 0 0 88%; min-width: 0; box-sizing: border-box; scroll-snap-align: center; } #pane1 .hh p:is(:nth-child(6), :nth-child(11)) { display: block; } #pane1 .sheet .a-kv :is(dt, dd):is(:nth-child(7), :nth-child(8), :nth-child(9), :nth-child(10)) { display: none; }
@@ -158,9 +158,9 @@
   <div data-part="free"></div>
 </main>
 <div data-part="footer"></div>
-<script src="kit.js"></script>
-<script src="app.js"></script>
-<script src="site.js"></script>
+<script src="kit.js?v=12091849"></script>
+<script src="app.js?v=12091849"></script>
+<script src="site.js?v=12091849"></script>
 <script>
   const q = new URLSearchParams(location.search), T = Site.parts;
   const H = ['Save the spot now, study it later', 'Play now, study every spot later', 'Every tournament spot saved for study in one key press', 'Your tournament study library, filled automatically',
