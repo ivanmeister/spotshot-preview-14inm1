@@ -86,7 +86,7 @@
     [0, 'BTN: folds'], [0, 'SB: folds'],
   ];
   const STRUCT = [['Players left', '230 / 1,480'], ['Total chips in play', '22,200,000'], ['Average stack', '38.6bb'], ['Blinds', '1,250 / 2,500 (300)'], ['Prize pool', '$74,000'], ['Places paid', '222']];
-  const handSheet = () => `<div class="sheet"><header>Hand details<span class="a-cds">${K.cards(s0.cards)}</span></header>
+  const handSheet = () => `<div class="sheet"><header>Hand details</header>
     <div class="hh">${HH.map(([on, t]) => `<p${on ? ' class="in"' : ''}>${t}</p>`).join('')}</div>
     <div class="app">${A.btns(['copy'])}</div></div>`;
   const structSheet = () => `<div class="sheet"><header>Tournament structure</header>

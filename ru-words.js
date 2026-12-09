@@ -69,7 +69,7 @@ window.RU_WORDS = {
 
   'Your screenshots are analysed after the session': 'Анализ скриншотов после сессии',
   'Once every poker client is closed, SpotShot turns each saved table and lobby into a spot with hand details and tournament structure ready for a solver.': 'Когда все покерные клиенты закрыты, SpotShot превращает каждый сохранённый стол с лобби в спот с деталями раздачи и структурой турнира, готовыми для солвера.',
-  'Hand details<1/>': 'Детали раздачи<1/>',
+  'Hand details': 'Детали раздачи',
   '<1></1>Copy hand': '<1></1>Скопировать раздачу',
   'Tournament structure': 'Структура турнира',
   'Players left': 'Осталось игроков',

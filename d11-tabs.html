@@ -84,6 +84,8 @@
     .swipe .shot.l { display: flex; flex-direction: column; justify-content: center; padding: 10px 14px 4px; font-size: 12.5px; } .swipe .shot.l p { flex: none; height: 25px; }
     .sl .box > * { min-width: 0; } .swipe .spot-line .a-stg { display: none; } .swipe .spot-line .a-nm { overflow: visible; } .swipe .spot-line { position: static; width: 100%; box-sizing: border-box; opacity: 1; transform: none; box-shadow: inset 0 0 0 1px rgb(var(--tint) / .1); }
     #pane2 .a-layer { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    #pane1 .sheets { display: flex; gap: 12px; margin: 0 -20px; padding: 0 20px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } #pane1 .sheets::-webkit-scrollbar { display: none; }
+    #pane1 .sheet { flex: 0 0 88%; min-width: 0; box-sizing: border-box; scroll-snap-align: center; } #pane1 .hh p:is(:nth-child(3), :nth-child(4), :nth-child(6), :nth-child(7), :nth-child(11)) { display: block; }
     #pane2 .a-list { flex: 0 0 94%; scroll-snap-align: start; }
     .dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; } .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--tint) / .22); transition: background-color .2s; } .dots i.on { background: var(--accent); } #pane2 .a-det { flex: 0 0 100%; scroll-snap-align: end; }
     
@@ -142,6 +144,8 @@
     pic.append(sw);
     const d0 = document.createElement('div'); d0.className = 'dots'; d0.setAttribute('aria-hidden', 'true'); d0.innerHTML = '<i class="on"></i><i></i><i></i>'; pic.append(d0);
     sw.addEventListener('scroll', () => { const max = sw.scrollWidth - sw.clientWidth, at = max > 0 ? Math.round(sw.scrollLeft / max * 2) : 0; [...d0.children].forEach((d, i) => d.classList.toggle('on', i === at)); }, { passive: true });
+    const sh = pane[1].querySelector('.sheets'), d1 = document.createElement('div'); d1.className = 'dots'; d1.setAttribute('aria-hidden', 'true'); d1.innerHTML = '<i class="on"></i><i></i>'; sh.after(d1);
+    sh.addEventListener('scroll', () => { const at = sh.scrollLeft > (sh.scrollWidth - sh.clientWidth) / 2 ? 1 : 0; [...d1.children].forEach((d, i) => d.classList.toggle('on', i === at)); }, { passive: true });
     const layer = pane[2].querySelector('.a-layer');
     const dots = document.createElement('div'); dots.className = 'dots'; dots.setAttribute('aria-hidden', 'true'); dots.innerHTML = '<i class="on"></i><i></i>'; pane[2].querySelector('.pic').append(dots);
     layer.addEventListener('scroll', () => { const at = layer.scrollLeft > (layer.scrollWidth - layer.clientWidth) / 2 ? 1 : 0; [...dots.children].forEach((d, i) => d.classList.toggle('on', i === at)); }, { passive: true });
