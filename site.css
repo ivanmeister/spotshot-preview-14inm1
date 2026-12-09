@@ -318,3 +318,4 @@ html.site[data-theme="light"] body {
 
 html.site { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (max-width: 720px) { html.site[lang="ru"] .cta .free { font-size: 16.5px; } }
+@media (max-width: 720px) { html.site main > .sec:last-child { padding-bottom: 52px; } }
