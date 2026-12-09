@@ -8,7 +8,7 @@
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { let v = null; try { v = localStorage.getItem(THEME); } catch (e) {} if (v !== 'light' && v !== 'dark') root.dataset.theme = sys(); });
   const LKEY = 'spotshot-render-lang', ql = new URLSearchParams(location.search).get('l');
   let LANG = 'en'; try { if (ql === 'ru' || ql === 'en') localStorage.setItem(LKEY, ql); LANG = localStorage.getItem(LKEY) === 'ru' ? 'ru' : 'en'; } catch (e) { LANG = ql === 'ru' ? 'ru' : 'en'; }
-  if (LANG === 'ru') document.write('<script src="ru-words.js?v=12091902"></script><script src="ru.js?v=12091902"></script>');
+  if (LANG === 'ru') document.write('<script src="ru-words.js?v=12091955"></script><script src="ru.js?v=12091955"></script>');
   const own = root.dataset.home;
   const HOME = own || new URLSearchParams(location.search).get('d') || 'd11-tabs.html';
   const at = (id) => (own ? '' : HOME) + '#' + id;
