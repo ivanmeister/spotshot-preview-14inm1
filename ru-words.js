@@ -120,7 +120,7 @@ window.RU_WORDS = {
   'Online only to check for updates': 'Выходит онлайн только за обновлениями',
   'Rooms': 'Румы',
   'SpotShot works with all major poker networks. Screenshots can also be <1>imported</1> manually to the library from any of the poker rooms.': 'SpotShot работает со всеми крупными покерными сетями. Скриншоты из любого рума можно также <1>импортировать</1> в библиотеку вручную.',
-  '* On GGNetwork, captures are added by import only.': '* Захваты с GGNetwork добавляются только через импорт.',
+  '*On GGNetwork, captures are added by import only.': '*Снимки с GGNetwork добавляются только через импорт.',
 
   'Bounty formats': 'Баунти-форматы',
   'Anonymous mode': 'Анонимный режим',

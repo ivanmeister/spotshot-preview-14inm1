@@ -8,7 +8,7 @@
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { let v = null; try { v = localStorage.getItem(THEME); } catch (e) {} if (v !== 'light' && v !== 'dark') root.dataset.theme = sys(); });
   const LKEY = 'spotshot-render-lang', ql = new URLSearchParams(location.search).get('l');
   let LANG = 'en'; try { if (ql === 'ru' || ql === 'en') localStorage.setItem(LKEY, ql); LANG = localStorage.getItem(LKEY) === 'ru' ? 'ru' : 'en'; } catch (e) { LANG = ql === 'ru' ? 'ru' : 'en'; }
-  if (LANG === 'ru') document.write('<script src="ru-words.js?v=12091852"></script><script src="ru.js?v=12091852"></script>');
+  if (LANG === 'ru') document.write('<script src="ru-words.js?v=12091859"></script><script src="ru.js?v=12091859"></script>');
   const own = root.dataset.home;
   const HOME = own || new URLSearchParams(location.search).get('d') || 'd11-tabs.html';
   const at = (id) => (own ? '' : HOME) + '#' + id;
@@ -116,7 +116,7 @@
   const safety = () => `<section class="sec wrap" id="safety"><h2 class="rv">At the table SpotShot only takes screenshots</h2>
     <p class="lead rv">Poker rooms were consulted, and SpotShot follows the rules of every room it supports, with no advantage while at the table.</p>${safetyCols()}</section>`;
   const rooms = () => `<section class="sec wrap roomsec" id="rooms"><div class="rv"><h2>Rooms</h2><p class="lead">SpotShot works with all major poker networks. Screenshots can also be <a class="tl-link" href="${L.gg}">imported</a> manually to the library from any of the poker rooms.</p></div>
-    <div class="rv"><ul>${ROOMS.map((r) => `<li>${r}</li>`).join('')}<li>GGNetwork<span class="ast">*</span></li></ul><p class="note">* On GGNetwork, captures are added by import only.</p></div></section>`;
+    <div class="rv"><ul>${ROOMS.map((r) => `<li>${r}</li>`).join('')}<li>GGNetwork<span class="ast">*</span></li></ul><p class="note">*On GGNetwork, captures are added by import only.</p></div></section>`;
   const free = () => `<section class="sec wrap freesec" id="free"><div class="rv">${K.mark()}<div><h2>SpotShot is in free public beta</h2><p class="lead">Join the Discord to report bugs and suggest what should come next.</p>
     <div class="cta"><a class="cbtn" href="${L.download}">Download for Windows</a><a class="cbtn ghost" href="${L.discord}" target="_blank" rel="noopener">Join the Discord</a></div></div></div></section>`;
   const footer = () => `<footer class="ft"><div class="wrap"><b>SpotShot<sup class="beta">beta</sup></b>
