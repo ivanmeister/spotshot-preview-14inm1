@@ -103,7 +103,7 @@ window.RU_WORDS = {
   'Export to GTO Wizard': 'Экспорт в GTO Wizard',
   'SpotShot fills in the hand and the payouts on the GTO Wizard page for you.': 'SpotShot сам заполняет раздачу и выплаты на странице GTO Wizard.',
   'Generate presentation': 'Сгенерировать презентацию',
-  'Once the spot is solved and linked, SpotShot automatically takes screenshots of ranges and bubble factors from your ICM calculator and puts them in a single presentation.': 'Когда спот посчитан и привязан, SpotShot сам делает скриншоты ренджей и баббл факторов из твоего ICM-калькулятора и собирает их в одну презентацию.',
+  'Once the sim is solved and linked, SpotShot automatically takes screenshots of ranges and bubble factors from your ICM calculator and puts them in a single presentation.': 'Когда спот посчитан и привязан, SpotShot сам делает скриншоты ренджей и баббл факторов из твоего ICM-калькулятора и собирает их в одну презентацию.',
   'At the table SpotShot only takes screenshots': 'За столом SpotShot только делает скриншоты',
   'Poker rooms were consulted, and SpotShot follows the rules of every room it supports, with no advantage while at the table.': 'Мы проконсультировались с покер-румами. SpotShot соблюдает правила каждого рума, с которым работает, и не даёт преимущества за столом.',
   'While you play': 'Во время игры',

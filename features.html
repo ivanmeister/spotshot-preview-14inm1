@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>More SpotShot features</title>
-<link rel="stylesheet" href="kit.css?v=12092011">
-<link rel="stylesheet" href="app.css?v=12092011">
-<link rel="stylesheet" href="site.css?v=12092011">
+<link rel="stylesheet" href="kit.css?v=12092015">
+<link rel="stylesheet" href="app.css?v=12092015">
+<link rel="stylesheet" href="site.css?v=12092015">
 <style>
   
   html.site { --lamp-y: 300px; }
@@ -97,6 +97,8 @@
   .note p { margin-top: 4px; font-size: 14px; line-height: 1.45; } .note ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: var(--ink2); }
   .note .rc { display: flex; gap: 12px; margin-top: 12px; --mg: 1px; --mr: 1px; } .note .rc > div { width: 96px; padding: 5px; border-radius: 6px; background: rgb(var(--tint) / .06); } .note .rc > div:first-child { box-shadow: 0 0 0 2px var(--accent); } .note .rc small { display: block; margin-top: 4px; font-size: 10.5px; color: var(--ink3); }
   
+  .sets span em { font-style: normal; } .sets .th-l, [data-theme="light"] .sets .th-d { display: none; } [data-theme="light"] .sets .th-l { display: inline; }
+  
   .stream { width: min(100%, 400px); border-radius: 8px; overflow: hidden; background: #000; box-shadow: inset 0 0 0 1px rgb(var(--tint) / .08); container-type: inline-size; }
   .stream header { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 12px; color: rgb(255 255 255 / .8); } .stream header i { width: 8px; height: 8px; border-radius: 50%; background: #e5484d; }
   .stream .tb { font-size: calc((100cqw - 32px) / 100); margin: 0 16px; }
@@ -161,7 +163,7 @@
           <div class="panel fcard"><div class="say"><h3>Send spots to a player</h3><p>Pack one spot, a search or the whole library into a single .zip that opens in any SpotShot library.</p></div>
             <div class="fv"><div class="zip"><i class="ic">&#xF012;</i><span>PKO bubble spots.zip<small>14 spots</small></span></div></div></div>
           <div class="panel fcard"><div class="say"><h3>Customisation</h3><p>Adjust the interface to your taste, and give every folder and tag its own colour.</p></div>
-            <div class="fv"><div class="sets"><p><i class="ic">&#xE774;</i>Language<span>English<i class="ic">&#xE70D;</i></span></p><p><i class="ic">&#xE8E9;</i>Text size<span>125%<i class="ic">&#xE70D;</i></span></p><p><i class="ic">&#xE790;</i>Theme<span>Dark<i class="ic">&#xE70D;</i></span></p><p><i class="ic">&#xE771;</i>Background color<span class="sw"></span></p></div></div></div>
+            <div class="fv"><div class="sets"><p><i class="ic">&#xE774;</i>Language<span><em>English</em><i class="ic">&#xE70D;</i></span></p><p><i class="ic">&#xE8E9;</i>Text size<span>125%<i class="ic">&#xE70D;</i></span></p><p><i class="ic">&#xE790;</i>Theme<span><em class="th-d">Dark</em><em class="th-l">Light</em><i class="ic">&#xE70D;</i></span></p><p><i class="ic">&#xE771;</i>Background color<span class="sw"></span></p></div></div></div>
         </div>
       </section>
     </div>
@@ -169,9 +171,9 @@
   <div data-part="free"></div>
 </main>
 <div data-part="footer"></div>
-<script src="kit.js?v=12092011"></script>
-<script src="app.js?v=12092011"></script>
-<script src="site.js?v=12092011"></script>
+<script src="kit.js?v=12092015"></script>
+<script src="app.js?v=12092015"></script>
+<script src="site.js?v=12092015"></script>
 <script>
   const $ = (id) => document.getElementById(id);
   const tp = $('tpic');

@@ -8,7 +8,7 @@
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { let v = null; try { v = localStorage.getItem(THEME); } catch (e) {} if (v !== 'light' && v !== 'dark') root.dataset.theme = sys(); });
   const LKEY = 'spotshot-render-lang', ql = new URLSearchParams(location.search).get('l');
   let LANG = 'en'; try { if (ql === 'ru' || ql === 'en') localStorage.setItem(LKEY, ql); LANG = localStorage.getItem(LKEY) === 'ru' ? 'ru' : 'en'; } catch (e) { LANG = ql === 'ru' ? 'ru' : 'en'; }
-  if (LANG === 'ru') document.write('<script src="ru-words.js?v=12092011"></script><script src="ru.js?v=12092011"></script>');
+  if (LANG === 'ru') document.write('<script src="ru-words.js?v=12092015"></script><script src="ru.js?v=12092015"></script>');
   const own = root.dataset.home;
   const HOME = own || new URLSearchParams(location.search).get('d') || 'd11-tabs.html';
   const at = (id) => (own ? '' : HOME) + '#' + id;
@@ -68,7 +68,7 @@
       const t0 = k ? AT[k] - 350 : 0;
       timers = [1, 2, 3, 4].filter((p) => p >= (k || 1)).map((p) => setTimeout(() => { go(p); if (p === 4) timers.push(setTimeout(() => { go(4, false, true); mark(false); }, 900)); }, AT[p] - t0));
     };
-    const play = (asked) => { if (still.matches && !asked) { halt(); return go(4, true); } run(0); };
+    const play = (asked) => { if (still.matches && !asked) { halt(); go(4, true); return false; } run(0); return true; };
     steps.forEach((b, i) => b.addEventListener('click', () => show(i + 1)));
     btn.addEventListener('click', () => { if (running) { halt(); go(at, true); } else run(at); });
     return { play, show, stop: halt };
@@ -106,7 +106,7 @@
         <article class="panel oc rv"><div class="app">${A.btns(['hrc'])}</div><h3>Export to HRC</h3><p>SpotShot opens HRC and sets up the hand, the structure and the tree for you.</p></article>
         <article class="panel oc rv"><div class="app">${A.btns(['gtow'])}</div><h3>Export to GTO Wizard</h3><p>SpotShot fills in the hand and the payouts on the GTO Wizard page for you.</p></article>
       </div>
-      <article class="panel oc rv"><div class="app">${A.btns(['deck'])}</div><h3>Generate presentation</h3><p>Once the spot is solved and linked, SpotShot automatically takes screenshots of ranges and bubble factors from your ICM calculator and puts them in a single presentation.</p>${deck()}</article>
+      <article class="panel oc rv"><div class="app">${A.btns(['deck'])}</div><h3>Generate presentation</h3><p>Once the sim is solved and linked, SpotShot automatically takes screenshots of ranges and bubble factors from your ICM calculator and puts them in a single presentation.</p>${deck()}</article>
     </div></section>`;
 
   const safetyCols = () => `<div class="cols3">
