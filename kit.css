@@ -84,7 +84,7 @@ h1 { text-wrap: balance; }
 .free { font-size: 15px; font-weight: 600; color: var(--ink, #fff); white-space: nowrap; }
 .pts li > div { display: block; gap: 0; font-size: inherit; color: inherit; }
 
-::selection { background: rgb(76 194 255 / .32); color: #fff; }
+::selection { background: #4cc2ff; color: #000; }
 html { scrollbar-color: #4a4a4a #202020; }
 :focus-visible { outline: 2px solid var(--accent, #4cc2ff); outline-offset: 2px; }
 
