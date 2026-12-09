@@ -103,10 +103,10 @@
   const solver = () => `<section class="sec wrap" id="solver"><h2 class="rv">From a saved spot to a finished presentation</h2><p class="lead rv">A spot reaches your solver with everything already filled in, and comes back as a presentation you can study or share.</p>
     <div class="outs">
       <div class="col">
-        <article class="panel oc rv"><div class="app">${A.btns(['hrc'])}</div><h3>Export to HRC</h3><p>SpotShot opens Holdem Resource Calculator and sets up the hand, the tournament structure and the tree, ready to start the calculation.</p></article>
+        <article class="panel oc rv"><div class="app">${A.btns(['hrc'])}</div><h3>Export to HRC</h3><p>SpotShot opens HRC and sets up the hand, the structure and the tree for you.</p></article>
         <article class="panel oc rv"><div class="app">${A.btns(['gtow'])}</div><h3>Export to GTO Wizard</h3><p>SpotShot fills in the hand and the payouts on the GTO Wizard page for you.</p></article>
       </div>
-      <article class="panel oc rv"><div class="app">${A.btns(['deck'])}</div><h3>Generate presentation</h3><p>Once the spot is solved and linked, SpotShot automatically takes screenshots of ranges and bubble factors from your ICM calculator and puts them in a single presentation, saved as a PDF or a 4K picture.</p>${deck()}</article>
+      <article class="panel oc rv"><div class="app">${A.btns(['deck'])}</div><h3>Generate presentation</h3><p>Once the spot is solved and linked, SpotShot automatically takes screenshots of ranges and bubble factors from your ICM calculator and puts them in a single presentation.</p>${deck()}</article>
     </div></section>`;
 
   const safetyCols = () => `<div class="cols3">

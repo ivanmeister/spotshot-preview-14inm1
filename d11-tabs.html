@@ -33,6 +33,7 @@
   @media (min-width: 1181px) { .pane.wide { grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: clamp(28px, 2.8vw, 40px); } }
   .say h2 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; letter-spacing: -.01em; margin-bottom: 18px; }
   .say .more { margin-top: 32px; }
+  .rooms2 { display: none; }
   .say small { display: block; margin-top: 30px; font-size: 15px; line-height: 1.5; color: var(--ink3); }
   .say .pts { margin: 26px 0 0; } .say .pts li { height: auto; min-height: 32px; white-space: normal; font-size: 16px; line-height: 1.35; padding: 3px 0; }
   .pic { min-width: 0; }
@@ -66,7 +67,8 @@
     html.site[lang="ru"] .top h1 { font-size: min(36px, 8.4vw); }
     .pane .a-pad { padding: 14px; }
     
-    #pane2 .a-btns { gap: 8px 4px; } #pane2 .a-btns .a-btn { padding: 0 6px; gap: 4px; font-size: 12.5px; } #pane2 .a-btns .a-btn.x-deck { letter-spacing: -.01em; }
+    #pane0 .say :is(.more, small) { display: none; } .rooms2 { display: block; margin-top: 22px; font-size: 15px; line-height: 1.5; color: var(--ink3); text-align: center; }
+    #pane2 .a-btns { gap: 8px 8px; } #pane2 .a-btns .a-btn { padding: 0 8px; gap: 5px; font-size: 12.5px; } #pane2 .a-btns .a-btn:is(.x-hrc, .x-gtow, .x-deck) { flex: 1 1 auto; justify-content: center; } html.site[lang="ru"] #pane2 .a-btns { column-gap: 4px; } html.site[lang="ru"] #pane2 .a-btns .a-btn { padding: 0 5px; gap: 4px; } #pane2 .a-btns .a-btn.x-deck { letter-spacing: -.01em; }
   }
   
   .swipe { display: none; }
@@ -137,6 +139,7 @@
       const c = pic.querySelector(sel).cloneNode(true); c.removeAttribute('aria-hidden'); f.firstChild.append(c); sw.append(f);
     });
     pic.append(sw);
+    const rm = pane[0].querySelector('.say small').cloneNode(true); rm.className = 'rooms2'; pic.append(rm);
     const layer = pane[2].querySelector('.a-layer');
     layer.addEventListener('click', (e) => { if (e.target.closest('.a-row') && layer.scrollWidth > layer.clientWidth + 4) layer.scrollTo({ left: layer.scrollWidth, behavior: 'smooth' }); });
   }
