@@ -8,7 +8,7 @@
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { let v = null; try { v = localStorage.getItem(THEME); } catch (e) {} if (v !== 'light' && v !== 'dark') root.dataset.theme = sys(); });
   const LKEY = 'spotshot-render-lang', ql = new URLSearchParams(location.search).get('l');
   let LANG = 'en'; try { if (ql === 'ru' || ql === 'en') localStorage.setItem(LKEY, ql); LANG = localStorage.getItem(LKEY) === 'ru' ? 'ru' : 'en'; } catch (e) { LANG = ql === 'ru' ? 'ru' : 'en'; }
-  if (LANG === 'ru') document.write('<script src="ru-words.js?v=12092024"></script><script src="ru.js?v=12092024"></script>');
+  if (LANG === 'ru') document.write('<script src="ru-words.js?v=12092032"></script><script src="ru.js?v=12092032"></script>');
   const own = root.dataset.home;
   const HOME = own || new URLSearchParams(location.search).get('d') || 'd11-tabs.html';
   const at = (id) => (own ? '' : HOME) + '#' + id;
@@ -51,10 +51,14 @@
       cap.classList.remove('p0', 'p1', 'p2', 'p3', 'p4'); cap.classList.add('p' + p);
       const done = jumped ? p : p === 4 ? (fin ? 4 : 3) : p - 1;
       steps.forEach((b, i) => { b.classList.toggle('is-done', i < done); b.classList.toggle('is-current', !jumped && (p < 4 ? i === p - 1 : !fin && i === 3)); });
-      fill.style.transitionDuration = jumped || p === 0 || p === 4 ? '0s' : ['1.6s', '2.1s', '1.8s'][p - 1];
-      fill.style.width = (jumped ? Math.max(0, p - 1) : Math.min(p, 3)) / 3 * 100 + '%';
+      const moving = !jumped && p > 0 && !fin;
+      fill.style.transitionDelay = moving && p === 1 ? TICK[1] + 'ms' : '0s';
+      fill.style.transitionDuration = moving ? ['2.7s', '1.7s', '1.25s', '.9s'][p - 1] : '0s';
+      fill.style.width = (jumped ? Math.max(0, p - 1) : p === 0 ? 0 : p === 1 ? 1 : p - 1) / 3 * 100 + '%';
       text.textContent = CAP[p];
     };
+    const TICK = [0, 600, 1700, 1250];
+    const tick = (i) => { steps[i].classList.add('is-done'); steps[i].classList.remove('is-current'); };
     const btn = cap.querySelector('.cap-play'), AT = [0, 1400, 3000, 5100, 6900];
     let at = 4, running = false;
     const mark = (on) => { running = on; cap.classList.toggle('running', on); btn.setAttribute('aria-label', on ? 'Pause' : 'Play'); btn.title = on ? 'Pause' : 'Play'; };
@@ -66,7 +70,7 @@
       const k = from >= 1 && from <= 3 ? from : 0;
       go(k ? k - 1 : 0, true); void cap.offsetWidth; cap.classList.remove('jump'); mark(true);
       const t0 = k ? AT[k] - 350 : 0;
-      timers = [1, 2, 3, 4].filter((p) => p >= (k || 1)).map((p) => setTimeout(() => { go(p); if (p === 4) timers.push(setTimeout(() => { go(4, false, true); mark(false); }, 900)); }, AT[p] - t0));
+      timers = [1, 2, 3, 4].filter((p) => p >= (k || 1)).map((p) => setTimeout(() => { go(p); if (p === 4) timers.push(setTimeout(() => { go(4, false, true); mark(false); }, 900)); else timers.push(setTimeout(() => tick(p - 1), TICK[p])); }, AT[p] - t0));
     };
     const play = (asked) => { if (still.matches && !asked) { halt(); go(4, true); return false; } run(0); return true; };
     steps.forEach((b, i) => b.addEventListener('click', () => show(i + 1)));
