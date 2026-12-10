@@ -169,3 +169,5 @@
 .a-card .a-pic { border-top: 1px solid var(--a-div); }
 .a-row[data-spot] { cursor: pointer; }
 [data-theme="light"] :is(.a-marks .ic, .a-ib, .a-well > *) { color: #1b1b1b; } [data-theme="light"] :is(.a-well .on, .a-marks .ic.on) { background: #0067c0; color: #fff; }
+
+.a-win .a-facts { min-height: var(--facts-h, 0px); align-content: flex-start; }

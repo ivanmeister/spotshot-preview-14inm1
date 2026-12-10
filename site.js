@@ -8,7 +8,7 @@
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { let v = null; try { v = localStorage.getItem(THEME); } catch (e) {} if (v !== 'light' && v !== 'dark') root.dataset.theme = sys(); });
   const LKEY = 'spotshot-render-lang', ql = new URLSearchParams(location.search).get('l');
   let LANG = 'en'; try { if (ql === 'ru' || ql === 'en') localStorage.setItem(LKEY, ql); LANG = localStorage.getItem(LKEY) === 'ru' ? 'ru' : 'en'; } catch (e) { LANG = ql === 'ru' ? 'ru' : 'en'; }
-  if (LANG === 'ru') document.write('<script src="ru-words.js?v=12092101"></script><script src="ru.js?v=12092101"></script>');
+  if (LANG === 'ru') document.write('<script src="ru-words.js?v=12092117"></script><script src="ru.js?v=12092117"></script>');
   const own = root.dataset.home;
   const HOME = own || new URLSearchParams(location.search).get('d') || 'd11-tabs.html';
   const at = (id) => (own ? '' : HOME) + '#' + id;
@@ -43,7 +43,6 @@
       <div class="spot-line" aria-hidden="true"><small>All spots</small><div class="app">${A.row(s0, true, 'bw')}<div class="sl-more">${A.row(K.SPOTS[1], false, 'bw')}${A.row(K.SPOTS[2], false, 'bw')}${A.row(K.SPOTS[3], false, 'bw')}</div></div></div></div></div>`;
   const capture = (cap) => {
     const steps = [...cap.querySelectorAll('.flow-step')], fill = cap.querySelector('.flow-track i'), text = cap.querySelector('.cap-text');
-    const still = matchMedia('(prefers-reduced-motion: reduce)');
     let timers = [];
     const stop = () => { timers.forEach(clearTimeout); timers = []; };
     const set = (p, jumped, fin) => {
@@ -59,7 +58,7 @@
     };
     const TICK = [0, 600, 1700, 1250];
     const tick = (i) => { steps[i].classList.add('is-done'); steps[i].classList.remove('is-current'); };
-    const btn = cap.querySelector('.cap-play'), AT = [0, 1400, 3000, 5100, 6900];
+    const btn = cap.querySelector('.cap-play'), AT = [0, 2200, 3800, 6300, 9200];
     let at = 4, running = false;
     const mark = (on) => { running = on; cap.classList.toggle('running', on); btn.setAttribute('aria-label', on ? 'Pause' : 'Play'); btn.title = on ? 'Pause' : 'Play'; };
     const go = (p, jumped, fin) => { at = p; set(p, jumped, fin); };
@@ -67,17 +66,16 @@
     const show = (k) => { halt(); go(k, true); };
     const run = (from) => {
       stop();
-      const k = from >= 1 && from <= 3 ? from : 0;
+      const k = from >= 2 && from <= 3 ? from : 0;
       go(k ? k - 1 : 0, true); void cap.offsetWidth; cap.classList.remove('jump'); mark(true);
       const t0 = k ? AT[k] - 350 : 0;
       timers = [1, 2, 3, 4].filter((p) => p >= (k || 1)).map((p) => setTimeout(() => { go(p); if (p === 4) timers.push(setTimeout(() => { go(4, false, true); mark(false); }, 900)); else timers.push(setTimeout(() => tick(p - 1), TICK[p])); }, AT[p] - t0));
     };
-    const play = (asked) => { if (still.matches && !asked) { halt(); go(4, true); return false; } run(0); return true; };
+    const play = () => { run(0); return true; };
     steps.forEach((b, i) => b.addEventListener('click', () => show(i + 1)));
     btn.addEventListener('click', () => { if (running) { halt(); go(at, true); } else run(at); });
     return { play, show, stop: halt };
   };
-  const keys = () => '<div class="keys"><span class="key">Ctrl</span>+<span class="key">4</span><em>or a custom key</em></div>';
 
   const HH = [
     [0, "PokerStars Hand #251874411203: Tournament #3812590044"],
@@ -126,7 +124,7 @@
   const footer = () => `<footer class="ft"><div class="wrap"><b>SpotShot<sup class="beta">beta</sup></b>
     <a href="features.html?d=${HOME}">More features</a><a href="${L.faq}">FAQ</a><a href="${L.gg}">Import</a><a href="${L.notes}">Patch notes</a><a href="${L.privacy}">Privacy</a><a href="${L.terms}">Terms</a><a href="?l=${LANG === 'ru' ? 'en' : 'ru'}" lang="${LANG === 'ru' ? 'en' : 'ru'}">${LANG === 'ru' ? 'English' : 'Русский'}</a></div></footer>`;
 
-  const parts = { header, shots, keys, handSheet, structSheet, sheets, lib, deck, solver, safetyCols, safety, rooms, free, footer };
+  const parts = { header, shots, handSheet, structSheet, sheets, lib, deck, solver, safetyCols, safety, rooms, free, footer };
 
   const narrow = matchMedia('(max-width: 720px)');
   const fit = () => document.querySelectorAll('[data-fit]').forEach((e) => {
@@ -134,7 +132,18 @@
     if (!w) return;
     e.style.width = n + 'px';
     e.style.setProperty('--z', Math.min(+(e.dataset.fitMax || 1.2), w / n).toFixed(4));
+    e.querySelectorAll('.a-win').forEach(reserve);
   });
+  const reserve = (w) => {
+    const pad = w.querySelector('.a-pad'), list = [...w.querySelectorAll('.a-row[data-spot]')];
+    if (!pad || !list.length || !w.offsetWidth || w.dataset.kept === String(w.offsetWidth)) return;
+    w.dataset.kept = w.offsetWidth; w.style.removeProperty('--facts-h');
+    const on = w.querySelector('.a-row.on'), now = K.SPOTS[on ? +on.dataset.spot : 0];
+    let mh = 0;
+    list.forEach((r) => { pad.querySelector('.a-facts').outerHTML = A.facts(K.SPOTS[+r.dataset.spot]); mh = Math.max(mh, pad.querySelector('.a-facts').offsetHeight); });
+    pad.querySelector('.a-facts').outerHTML = A.facts(now);
+    w.style.setProperty('--facts-h', mh + 'px');
+  };
 
   function start() {
     document.querySelectorAll('[data-part]').forEach((e) => { e.outerHTML = parts[e.dataset.part](e); });
