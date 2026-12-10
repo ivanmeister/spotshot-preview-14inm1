@@ -8,7 +8,7 @@
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { let v = null; try { v = localStorage.getItem(THEME); } catch (e) {} if (v !== 'light' && v !== 'dark') root.dataset.theme = sys(); });
   const LKEY = 'spotshot-render-lang', ql = new URLSearchParams(location.search).get('l');
   let LANG = 'en'; try { if (ql === 'ru' || ql === 'en') localStorage.setItem(LKEY, ql); LANG = localStorage.getItem(LKEY) === 'ru' ? 'ru' : 'en'; } catch (e) { LANG = ql === 'ru' ? 'ru' : 'en'; }
-  if (LANG === 'ru') document.write('<script src="ru-words.js?v=12092032"></script><script src="ru.js?v=12092032"></script>');
+  if (LANG === 'ru') document.write('<script src="ru-words.js?v=12092101"></script><script src="ru.js?v=12092101"></script>');
   const own = root.dataset.home;
   const HOME = own || new URLSearchParams(location.search).get('d') || 'd11-tabs.html';
   const at = (id) => (own ? '' : HOME) + '#' + id;
@@ -111,7 +111,7 @@
         <article class="panel oc rv"><div class="app">${A.btns(['gtow'])}</div><h3>Export to GTO Wizard</h3><p>SpotShot fills in the hand and the payouts on the GTO Wizard page for you.</p></article>
       </div>
       <article class="panel oc rv"><div class="app">${A.btns(['deck'])}</div><h3>Generate presentation</h3><p>Once the sim is solved and linked, SpotShot automatically takes screenshots of ranges and bubble factors from your ICM calculator and puts them in a single presentation.</p>${deck()}</article>
-    </div></section>`;
+    </div><p class="more-link rv"><a class="cbtn ghost" href="features.html?d=${HOME}">More features</a></p></section>`;
 
   const safetyCols = () => `<div class="cols3">
     <div class="rv"><h3>While you play</h3><ul><li>Screenshots <i class="y">yes</i></li><li>One click to open the lobby <i class="y">yes</i></li><li>Reading, calculations, library <i>no</i></li></ul></div>

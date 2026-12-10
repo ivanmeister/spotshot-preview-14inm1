@@ -326,3 +326,8 @@ html.site { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (max-width: 720px) { html.site[lang="ru"] .cta .free { font-size: 16.5px; } }
 @media (max-width: 720px) { html.site main > .sec:last-child { padding-bottom: 52px; } }
 
+html.site .sec .more-link { margin: 28px 0 0; }
+
+.more-link .cbtn.ghost { background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); font-weight: 400; padding-right: 18px; } .more-link .cbtn.ghost:hover { background: color-mix(in srgb, var(--panel), rgb(var(--tint)) 5%); }
+[data-theme="light"] .more-link .cbtn.ghost { box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 6px 18px rgb(0 0 0 / .05); }
+.more-link .cbtn::after { content: ''; width: 7px; height: 7px; border-right: 1.6px solid currentColor; border-top: 1.6px solid currentColor; transform: rotate(45deg); margin-left: 2px; opacity: .7; } @media (max-width: 720px) { .more-link .cbtn { width: 100%; } }
